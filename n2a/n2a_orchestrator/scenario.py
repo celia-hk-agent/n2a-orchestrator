@@ -16,9 +16,9 @@ class ScenarioScheduler:
 
     def source_time(self, state):
         times = [f['dueAt'] for f in state.get('followups', []) if f['status'] == 'scheduled']
-        business = self.operations.travel_next_due(state)
-        if business is not None:
-            times.append(business)
+        times.extend(due for due in (self.operations.travel_next_due(state),
+                     self.operations.commerce_next_ride(state), self.operations.accounts_next_settlement(state))
+                     if due is not None)
         if self.operations.npc_next_due(state) is not None:
             times.append(self.operations.npc_next_due(state))
         return max(state['time'], min(times)) if times else None
@@ -36,7 +36,8 @@ class ScenarioScheduler:
         before = self.operations.snapshot(state)
         state['time'] = max(state['time'], at)
         receipts = []
-        for source in self.operations.travel_advance(state):
+        self.operations.accounts_settle(state)
+        for source in self.operations.travel_advance(state) + self.operations.commerce_advance_rides(state):
             event_id = source['id']
             enabled = state['os'].get('notifications', {}).get(source['appId'], True)
             receipt = {'eventId': event_id, 'type': 'service.notification', 'mode': 'notify' if enabled else 'silence',
