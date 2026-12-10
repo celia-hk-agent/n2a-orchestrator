@@ -1,0 +1,27 @@
+name: Python package
+on: [push, pull_request]
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[test]'
+      - run: python -m pytest tests/core
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: celia-hk-agent/n2a-services
+          token: ${{ secrets.N2A_REPO_TOKEN || github.token }}
+          ref: codex/independent-modules
+          path: peers/n2a-services
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ./peers/n2a-services '.[tools,test]'
+      - run: python -m pytest tests/peer
