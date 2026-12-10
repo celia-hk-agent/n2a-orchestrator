@@ -48,4 +48,18 @@ compatibility. It depends on phone OS/App APIs and is validated by the workspace
 frontend checks. It is not imported by the Python core or Harbor. New native
 Agent sessions use the Python adapters above.
 
+`n2a/scripts/dev` preserves the earlier MobileGym HTTP client and Hermes Gateway
+tools as source-only compatibility utilities. They are excluded from the wheel
+and the default workspace runtime. Run their optional contract checks with:
+
+```sh
+python -m pip install ruamel.yaml
+PYTHONPATH=n2a python -m pytest tests/legacy -k 'not real_native_hermes_plugin'
+```
+
+The additional native plugin discovery test requires a separately installed
+Hermes checkout and its dependencies. Set `MOBILEGYM_HERMES_SOURCE` and run the
+full `tests/legacy` suite with that Python environment. It exercises plugin
+registration and a local fixture HTTP server. It makes no model call.
+
 See [NOTICE](NOTICE) for the original source baseline.
