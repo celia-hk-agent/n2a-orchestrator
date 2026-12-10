@@ -23,7 +23,10 @@ python -m pytest tests/peer
 # Harbor until its public ScenarioTrial/interaction interfaces are available.
 python -m pip install ../harbor
 python -m pip install '.[harbor]'
+python -m pytest tests/harbor
 ```
+
+The Harbor extra requires Python 3.12 or newer.
 
 `integrations.harbor.n2a_driver.N2ADriver` implements Harbor's public
 `InteractionDriver` contract. It configures and drives the selected native
