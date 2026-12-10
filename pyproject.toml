@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "n2a-orchestrator"
+version = "0.2.0"
+description = "N2A transactional scenario policy, turn loop and optional Agent connectors"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+tools = ["n2a-services>=0.2,<0.3"]
+planner = ["n2a-services[server]>=0.2,<0.3", "claude-agent-sdk>=0.1"]
+harbor = ["harbor>=0.24", "n2a-services>=0.2,<0.3"]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["n2a"]
+include = ["n2a_orchestrator*", "integrations*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/core"]
