@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: celia-hk-agent/n2a-services
-          token: ${{ secrets.N2A_REPO_TOKEN || github.token }}
+          ssh-key: ${{ secrets.N2A_SERVICES_READ_KEY }}
           ref: codex/independent-modules
           path: peers/n2a-services
       - uses: actions/setup-python@v5
