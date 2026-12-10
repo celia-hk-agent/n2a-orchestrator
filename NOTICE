@@ -1,0 +1,10 @@
+N2A orchestration and Agent integration source and tests were extracted from
+celia-hk-agent/N2A-Center and celia-hk-agent/harbor's N2A integration directory
+at the compatible modular integration baseline
+c4854dbfc07b6475118b808ed5edf1074f7418ef, recorded by integration commit
+b87836c8daf98d22ecd1d4b302e1d9e4d7e81410.
+
+No Harbor framework source is vendored in this repository. Harbor remains a
+separately installed optional dependency under its own Apache-2.0 license.
+The N2A source repository did not include a root license grant for this N2A
+code. This notice records provenance and does not grant additional rights.
